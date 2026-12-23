@@ -1,0 +1,7 @@
+{
+  "name": "Bob",
+  "address": "127.0.0.1",
+  "tcpPort": 0,
+  "discoveryPort": 45432,
+  "logPath": "../logs/Bob.log"
+}
