@@ -80,6 +80,11 @@ internal sealed record LanInterface(IPAddress Address, IPAddress Mask)
         byte[] local = Address.GetAddressBytes();
         byte[] mask = Mask.GetAddressBytes();
         byte[] source = remote.GetAddressBytes();
-        return source.Length == 4 && local.Where((b, i) => (b & mask[i]) != (source[i] & mask[i])).Any() == false;
+        if (source.Length != local.Length)
+            return false;
+        for (int i = 0; i < local.Length; i++)
+            if ((local[i] & mask[i]) != (source[i] & mask[i]))
+                return false;
+        return true;
     }
 }

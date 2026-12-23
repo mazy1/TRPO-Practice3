@@ -143,7 +143,7 @@ static async Task SendAsync(PeerNode node, Peer peer, string text, Output output
     {
         output.Error($"Отправка узлу {peer.Name}", new TimeoutException("Время ожидания доставки истекло."));
     }
-    catch (Exception error) when (error is IOException or SocketException)
+    catch (Exception error) when (error is IOException or SocketException or InvalidDataException)
     {
         output.Error($"Отправка узлу {peer.Name}", error);
     }

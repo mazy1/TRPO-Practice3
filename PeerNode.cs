@@ -204,7 +204,7 @@ internal sealed class PeerNode : IDisposable
             {
                 output.Error("Приём TCP", new TimeoutException("Время чтения сообщения истекло."));
             }
-            catch (Exception error) when (error is IOException or SocketException or JsonException)
+            catch (Exception error) when (error is IOException or SocketException or JsonException or InvalidDataException)
             {
                 output.Error("Приём TCP", error);
                 if (error is SocketException && !await PauseAsync(1000, token)) return;
